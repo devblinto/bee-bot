@@ -1,0 +1,53 @@
+/* Bee Bot prototype: M11 Audit. Tokens only. */
+.a-col { width: 840px; max-width: calc(100% - 48px); display: flex; flex-direction: column; gap: var(--bb-space-16); padding-top: var(--bb-space-24); padding-bottom: var(--bb-space-48); }
+.a-filters { display: flex; align-items: flex-end; gap: var(--bb-space-12); flex-wrap: wrap; }
+.a-sel { width: 220px; }
+.a-nobody { align-items: center; height: 36px; font: var(--bb-text-body-s); }
+.a-nobody input { margin-top: 0; }
+.a-chain { margin: 0; }
+.a-chain > .ic { color: var(--bb-color-icon-secondary); }
+.a-chain.broken { background: var(--bb-color-surface-error-subtle); border-color: var(--bb-color-border-error); }
+.a-chain.broken > .ic, .a-chain.broken b { color: var(--bb-color-text-error); }
+.a-chain .btn + .btn { margin-left: 4px; }
+.a-explain { align-self: flex-start; gap: 4px; }
+.a-explain-text { margin: 0; font: var(--bb-text-body-s); color: var(--bb-color-text-secondary); max-width: 640px; }
+
+/* Bee Bot / Audit run row */
+.a-list { list-style: none; margin: 0; padding: 0; }
+.a-row { width: 100%; display: flex; align-items: flex-start; gap: var(--bb-space-12); padding: var(--bb-space-12) var(--bb-space-8); text-align: left; border-bottom: 1px solid var(--bb-color-border-subtle); border-radius: 0; }
+button.a-row { cursor: pointer; }
+button.a-row:hover { background: var(--bb-color-surface-hover); }
+.a-row.selected { background: var(--bb-color-surface-muted); }
+.a-row:focus-visible { outline-offset: -2px; }
+.a-ic { width: 16px; flex: none; padding-top: 2px; color: var(--bb-color-icon-secondary); }
+.a-row.completed .a-ic, .a-row.running .a-ic { color: var(--bb-color-status-success); }
+.a-row.failed .a-ic { color: var(--bb-color-icon-error); }
+.a-row.needs .a-ic { color: var(--bb-color-status-waiting); }
+.a-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+.a-tx .l1 { display: flex; align-items: center; gap: 6px; font: var(--bb-text-body-s); color: var(--bb-color-text-primary); }
+.a-tx .l1 b { font: var(--bb-text-body-s-strong); }
+.a-tx .l2 { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.a-tx .l2 .watch { display: inline-flex; align-items: center; gap: 4px; }
+.a-tx .l2 .wait { color: var(--bb-color-text-waiting); }
+.a-tx .l2 .fail { color: var(--bb-color-text-error); }
+.a-time { flex: none; display: flex; flex-direction: column; align-items: flex-end; gap: 2px; min-width: 96px; }
+.a-chev { width: 16px; flex: none; padding-top: 2px; color: var(--bb-color-icon-secondary); }
+.a-sk { display: flex; flex-direction: column; gap: 8px; padding: var(--bb-space-12) 0; border-bottom: 1px solid var(--bb-color-border-subtle); }
+.a-empty { padding-top: var(--bb-space-48); }
+.a-empty p { margin: 0 0 var(--bb-space-8); color: var(--bb-color-text-secondary); }
+
+/* Bee Bot / Audit drawer */
+.a-facts { margin: 0; display: flex; flex-direction: column; gap: var(--bb-space-8); }
+.a-facts div { display: flex; gap: var(--bb-space-12); }
+.a-facts dt { width: 96px; flex: none; }
+.a-facts dd { margin: 0; font: var(--bb-text-body-s); }
+.a-tl { margin: var(--bb-space-8) 0 0; font: var(--bb-text-label); color: var(--bb-color-text-secondary); }
+.a-timeline { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.a-ev { display: flex; flex-wrap: wrap; align-items: flex-start; gap: var(--bb-space-8); padding: 6px 0; font: var(--bb-text-body-s); }
+.a-ev .t { width: 56px; flex: none; padding-top: 2px; }
+.a-ev > .ic { margin-top: 2px; color: var(--bb-color-icon-secondary); }
+.a-ev.decision > .ic { color: var(--bb-color-status-success); }
+.a-ev.failed > .ic { color: var(--bb-color-icon-error); }
+.a-ev .tx { flex: 1; min-width: 0; }
+.a-ev .link { text-decoration: underline; color: var(--bb-color-text-secondary); }
+.a-ev .raw { flex-basis: 100%; margin: 4px 0 0 64px; }

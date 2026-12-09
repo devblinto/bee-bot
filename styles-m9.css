@@ -1,0 +1,38 @@
+/* Bee Bot prototype: M9 Computers wall. Tokens only. */
+.wall-sub { font: var(--bb-text-caption); color: var(--bb-color-text-secondary); margin-left: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wall { padding: var(--bb-space-24) var(--bb-space-20); }
+.wall-grid { display: grid; grid-template-columns: repeat(auto-fill, 272px); gap: var(--bb-space-16); }
+.wall-none { font: var(--bb-text-caption); color: var(--bb-color-text-secondary); margin: var(--bb-space-16) 0 0; }
+.wall-sk { display: block; width: 272px; height: 237px; border-radius: var(--bb-radius-m); }
+.wall-empty { padding-top: 120px; justify-content: flex-start; }
+.wall-empty p { max-width: 420px; margin: 0 0 var(--bb-space-8); color: var(--bb-color-text-secondary); font: var(--bb-text-body-s); }
+.wall-setup { width: 640px; max-width: 100%; margin: var(--bb-space-24) auto 0; }
+
+/* Bee Bot / Wall tile */
+.tile { width: 272px; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--bb-space-12); padding: var(--bb-space-12);
+  background: var(--bb-color-surface-raised); border: 1px solid var(--bb-color-border-subtle); border-radius: var(--bb-radius-m); cursor: pointer;
+  transition: background var(--bb-motion-fast) var(--bb-motion-easing); }
+.tile:hover { background: var(--bb-color-surface-hover); }
+.tile.waiting { border-color: var(--bb-color-border-waiting); }   /* the only tile that stands out (P1) */
+.tile-screen { position: relative; height: 155px; box-sizing: border-box; border: 1px solid var(--bb-color-border-subtle); border-radius: var(--bb-radius-s); overflow: hidden; background: var(--bb-color-surface-page); }
+.tile.control .tile-screen { border: 2px solid var(--bb-color-status-waiting); }
+.ts-live { position: relative; height: 100%; display: flex; flex-direction: column; gap: 8px; padding: 0 12px 12px; }
+.ts-live .ts-bar { display: block; height: 14px; margin: 0 -12px 4px; background: var(--bb-color-surface-subtle); }
+.ts-live .sk-static { height: 6px; }
+.ts-live .ts-block { width: 104px; height: 47px; margin-top: auto; }
+.ts-live.dim-idle::after, .ts-live.dim-paused::after { content: ""; position: absolute; inset: 0; background: var(--bb-color-surface-overlay); }
+.ts-live.dim-idle::after { opacity: 0.45; }
+.ts-msg { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; background: var(--bb-color-surface-subtle); color: var(--bb-color-text-secondary); font: var(--bb-text-caption); text-align: center; }
+.ts-msg .ic { color: var(--bb-color-icon-secondary); }
+.ts-msg .ic.err { color: var(--bb-color-icon-error); }
+.ts-msg.queued { background: var(--bb-color-surface-muted); }
+.tile-who { display: flex; align-items: center; gap: var(--bb-space-8); min-width: 0; }
+.tile-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; align-items: flex-start; }
+.tile-name { font: var(--bb-text-body-s-strong); color: var(--bb-color-text-primary); }
+.tile .status { max-width: 206px; }
+
+@media (max-width: 899px) {
+  .wall-grid { justify-content: center; }
+  .wall-none { text-align: center; }
+}
+@media (prefers-reduced-motion: reduce) { .tile { transition: none; } }

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bee Bot prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles-m3-m5.css">
+<link rel="stylesheet" href="styles-m6.css">
+<link rel="stylesheet" href="styles-m7.css">
+<link rel="stylesheet" href="styles-m8.css">
+<link rel="stylesheet" href="styles-m9.css">
+<link rel="stylesheet" href="styles-m10.css">
+<link rel="stylesheet" href="styles-m11.css">
+<link rel="stylesheet" href="styles-m12.css">
+<link rel="stylesheet" href="styles-m13.css">
+<link rel="stylesheet" href="styles-m14.css">
+<script>
+  // Apply the saved theme before first paint. "system" = no data-theme attribute.
+  try { var t = localStorage.getItem("bb-theme"); if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+</script>
+</head>
+<body>
+<div id="app" class="app"></div>
+<div id="layer"></div>
+<div class="toast-wrap" id="toasts" aria-live="polite"></div>
+<div class="sr-only" id="live-polite" aria-live="polite"></div>
+<div class="sr-only" id="live-assertive" aria-live="assertive"></div>
+<details class="proto" id="proto"><summary>Prototype states</summary><div class="panel" id="proto-panel"></div></details>
+<script src="icons.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+<script src="flows/m1-app-shell.js"></script>
+<script src="flows/m2-needs-you.js"></script>
+<script src="flows/m4-chat.js"></script>
+<script src="flows/m4-find.js"></script>
+<script src="flows/m3-approvals.js"></script>
+<script src="flows/m5-bots.js"></script>
+<script src="flows/m6-computer.js"></script>
+<script src="flows/m7-panels.js"></script>
+<script src="flows/m8-rooms.js"></script>
+<script src="flows/m9-wall.js"></script>
+<script src="flows/m10-usage.js"></script>
+<script src="flows/m11-audit.js"></script>
+<script src="flows/m12-onboarding.js"></script>
+<script src="flows/m13-vault.js"></script>
+<script src="flows/m14-import-export.js"></script>
+<script>try { if (!location.search && !sessionStorage.getItem('bb-onb-shown')) { sessionStorage.setItem('bb-onb-shown', '1'); history.replaceState(null, '', '?onboard'); } } catch (e) {}
+BB.start();</script>
+</body>
+</html>

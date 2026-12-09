@@ -1,0 +1,33 @@
+/* Bee Bot prototype: M7 Bot panels. Tokens only. */
+.tabs .count { margin-left: 4px; }
+.mem-item { display: flex; flex-direction: column; gap: 6px; padding: 12px 0; border-bottom: 1px solid var(--bb-color-border-subtle); }
+.mem-top { display: flex; gap: 8px; align-items: flex-start; }
+.mem-top > span:first-child { flex: 1; }
+.mem-src { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.mem-src .link { font: var(--bb-text-caption); }
+.toast .undo { margin-left: 4px; }
+
+.rcard-routine { display: flex; flex-direction: column; gap: 6px; padding: 16px; border: 1px solid var(--bb-color-border-subtle); border-radius: var(--bb-radius-m); background: var(--bb-color-surface-raised); }
+.rcard-routine.off .rt-top b, .rcard-routine.off .rt-sched { color: var(--bb-color-text-secondary); }
+.rt-top { display: flex; align-items: center; gap: 8px; }
+.rt-top b { font: var(--bb-text-body-s-strong); }
+.rt-sched { font: var(--bb-text-body-s); }
+.rt-last { display: flex; align-items: center; gap: 6px; }
+.rt-last .ic { color: var(--bb-color-status-success); }
+.rt-last .link { margin-left: 2px; }
+.rt-when { display: flex; gap: 12px; align-items: flex-start; }
+.rcard-routine .actions { margin-top: 4px; }
+
+.hist { list-style: none; margin: 0; padding: 0; }
+.hist-row { display: flex; gap: 10px; align-items: flex-start; padding: 10px 0; border-bottom: 1px solid var(--bb-color-border-subtle); }
+.hist-row .tx { flex: 1; display: flex; flex-direction: column; }
+.hist-row > .ic { margin-top: 2px; color: var(--bb-color-status-success); }
+.hist-row.skipped > .ic { color: var(--bb-color-icon-secondary); }
+.hist-row.failed > .ic { color: var(--bb-color-icon-error); }
+.rcard-routine .rt-last .ic-12[class*="ic"] { flex: none; }
+
+.login-status { display: flex; align-items: center; gap: 8px; }
+.login-status b { font: var(--bb-text-body-s-strong); }
+.login-status .ic { color: var(--bb-color-icon-secondary); }
+.login-status.progress .ic, .login-status.ok .ic { color: var(--bb-color-status-success); }
+.terminal { margin: 0; padding: 12px; font: var(--bb-text-code); background: var(--bb-color-surface-subtle); border: 1px solid var(--bb-color-border-subtle); border-radius: var(--bb-radius-s); white-space: pre-wrap; word-break: break-all; }

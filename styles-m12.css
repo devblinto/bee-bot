@@ -1,0 +1,130 @@
+/* Bee Bot prototype: M12 Onboarding. Tokens only. */
+.app.onb-mode { display: block; }
+.onb { min-height: 100%; height: 100%; display: flex; align-items: center; justify-content: center; padding: var(--bb-space-24); box-sizing: border-box; background: var(--bb-color-surface-page); overflow: auto; }
+.onb-center { display: flex; flex-direction: column; align-items: center; gap: var(--bb-space-16); }
+.onb-center .logo { font: var(--bb-text-title); }
+.onb-status { display: inline-flex; align-items: center; gap: var(--bb-space-8); font: var(--bb-text-body-s); color: var(--bb-color-text-secondary); }
+.onb-err { width: 400px; max-width: 100%; }
+.onb-err .actions { display: flex; gap: 8px; margin-top: 8px; }
+
+/* The step card (Dialog, Type=Form, without the overlay) */
+.onb-card { width: 480px; max-width: 100%; box-sizing: border-box; display: flex; flex-direction: column; gap: var(--bb-space-12); padding: var(--bb-space-24); background: var(--bb-color-surface-raised); border: 1px solid var(--bb-color-border-subtle); border-radius: var(--bb-radius-l); box-shadow: var(--bb-shadow-popover); }
+.onb-progress { height: 4px; border-radius: var(--bb-radius-pill); background: var(--bb-color-surface-muted); overflow: hidden; }
+.onb-progress i { display: block; height: 100%; background: var(--bb-color-surface-brand); border-radius: inherit; transition: width var(--bb-motion-base) var(--bb-motion-easing); }
+.onb-card h1 { margin: 0; font: var(--bb-text-title-s); outline: none; }
+.onb-body { margin: 0; font: var(--bb-text-body-s); color: var(--bb-color-text-primary); }
+.onb-content { display: flex; flex-direction: column; gap: var(--bb-space-12); }
+.onb-foot { display: flex; justify-content: flex-end; gap: var(--bb-space-8); margin-top: var(--bb-space-4); }
+.onb-link { align-self: flex-start; gap: 4px; }
+.onb-checks, .onb-facts { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--bb-space-8); }
+.onb-check { display: flex; align-items: center; gap: var(--bb-space-8); min-height: 28px; font: var(--bb-text-body-s); }
+.onb-check .tx { flex: 1; }
+.onb-check.done > .ic, .onb-check.working > .ic { color: var(--bb-color-status-success); }
+.onb-check.todo .tx { color: var(--bb-color-text-secondary); }
+.onb-check.working .tx { font: var(--bb-text-body-s-strong); }
+.onb-problem .inline-error > div { display: flex; flex-direction: column; gap: var(--bb-space-8); flex: 1; min-width: 0; }
+.code-block { border: 1px solid var(--bb-color-border-subtle); border-radius: var(--bb-radius-m); background: var(--bb-color-surface-subtle); overflow: hidden; }
+.code-block .cb-head { display: flex; align-items: center; justify-content: space-between; padding: 4px 4px 4px 12px; border-bottom: 1px solid var(--bb-color-border-subtle); }
+.code-block pre { margin: 0; padding: var(--bb-space-12); font: var(--bb-text-code); color: var(--bb-color-text-primary); white-space: pre-wrap; word-break: break-all; }
+.onb-facts li { display: flex; gap: var(--bb-space-12); align-items: flex-start; font: var(--bb-text-body-s); }
+.onb-facts li > .ic { flex: none; margin-top: 2px; color: var(--bb-color-icon-primary); }
+.onb-starters { display: flex; align-items: center; flex-wrap: wrap; gap: var(--bb-space-8); }
+.onb-card .bp-avatar { display: flex; align-items: center; gap: var(--bb-space-12); }
+
+/* F12.2 empty app */
+.onb-empty .onb-starters { justify-content: center; margin-top: var(--bb-space-16); }
+@media (prefers-reduced-motion: reduce) { .onb-progress i { transition: none; } }
+
+/* ---------- v2 first launch (2026-11-14) ---------- */
+.onb-card { width: 520px; }
+.onb-card.wide { width: 560px; }
+.onb-card > .logo { font: var(--bb-text-title); }
+.onb-card h1.big { font: var(--bb-text-heading); }
+.onb-steps { display: flex; gap: 4px; }
+.onb-steps i { flex: 1; height: 4px; border-radius: var(--bb-radius-pill); background: var(--bb-color-surface-muted); transition: background var(--bb-motion-base) var(--bb-motion-easing); }
+.onb-steps i.on { background: var(--bb-color-surface-brand); }
+.onb-foot { align-items: center; }
+.onb-points { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--bb-space-12); }
+.onb-points li { display: flex; align-items: center; gap: var(--bb-space-12); font: var(--bb-text-body-s); }
+.onb-points .ring { width: 36px; height: 36px; flex: none; border-radius: 50%; background: var(--bb-color-surface-subtle); display: flex; align-items: center; justify-content: center; color: var(--bb-color-icon-primary); }
+.onb-dl { align-self: flex-start; gap: 6px; }
+.onb-terms { background: var(--bb-color-surface-subtle); border-radius: var(--bb-radius-m); padding: var(--bb-space-12) var(--bb-space-16); display: flex; flex-direction: column; gap: var(--bb-space-8); font: var(--bb-text-body-s); }
+.onb-terms ul { margin: 0; padding-left: 18px; color: var(--bb-color-text-secondary); display: flex; flex-direction: column; gap: 4px; }
+.onb-rev { display: flex; align-items: center; gap: var(--bb-space-12); padding: var(--bb-space-8) 0; border-bottom: 1px solid var(--bb-color-border-subtle); }
+.onb-rev > .caption { width: 104px; flex: none; }
+.onb-rev .v { flex: 1; display: flex; align-items: center; gap: 8px; font: var(--bb-text-body-s); }
+.onb-card .rcards { display: flex; flex-direction: column; gap: var(--bb-space-8); }
+
+/* Bee Bot / Connection hub: lines draw from the centre as each check passes */
+.hub { position: relative; width: 440px; height: 300px; max-width: 100%; align-self: center; }
+.hub > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.hub .ln { stroke-width: 2.5; stroke-linecap: round; fill: none; stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 300ms var(--bb-motion-easing), stroke var(--bb-motion-fast); }
+.hub .ln.pending, .hub .ln.later { stroke: var(--bb-color-border-default); stroke-width: 1.5; stroke-dasharray: 0.02 0.02; stroke-dashoffset: 0; }
+.hub .ln.active { stroke: var(--bb-color-surface-brand); stroke-dashoffset: 0; animation: hub-draw 900ms var(--bb-motion-easing); }
+.hub .ln.done { stroke: var(--bb-color-status-success); stroke-dashoffset: 0; }
+.hub .ln.error { stroke: var(--bb-color-border-error); stroke-dashoffset: 0; }
+@keyframes hub-draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+.hub-mid { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 12px 16px; border-radius: var(--bb-radius-pill); background: var(--bb-color-surface-raised); border: 1px solid var(--bb-color-border-subtle); }
+.hub-mid .logo { font: var(--bb-text-title-s); }
+.hub-node { position: absolute; transform: translate(-50%, -24px); display: flex; flex-direction: column; align-items: center; gap: 6px; font: var(--bb-text-caption); white-space: nowrap; }
+.hub-node .ring { position: relative; width: 48px; height: 48px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; border: 1px solid var(--bb-color-border-subtle); background: var(--bb-color-surface-subtle); color: var(--bb-color-icon-secondary); transition: border-color var(--bb-motion-fast), background var(--bb-motion-fast); }
+.hub-node.active .ring { border: 2px solid var(--bb-color-surface-brand); background: var(--bb-color-surface-raised); color: var(--bb-color-icon-primary); }
+.hub-node.done .ring { border: 2px solid var(--bb-color-status-success); background: var(--bb-color-surface-raised); color: var(--bb-color-icon-primary); }
+.hub-node.error .ring { border: 2px solid var(--bb-color-border-error); background: var(--bb-color-surface-raised); color: var(--bb-color-icon-primary); }
+.hub-node .nl { color: var(--bb-color-text-primary); }
+.hub-node.pending .nl { color: var(--bb-color-text-secondary); }
+.hub-node .hb { position: absolute; right: -4px; top: -4px; width: 18px; height: 18px; border-radius: 50%; background: var(--bb-color-surface-raised); display: flex; align-items: center; justify-content: center; color: var(--bb-color-status-success); animation: hub-pop 200ms var(--bb-motion-easing); }
+.hub-node .hb .ic { width: 14px; height: 14px; }
+.hub-node.active .hb { color: var(--bb-color-surface-brand); }
+.hub-node .hb.err { color: var(--bb-color-icon-error); }
+@keyframes hub-pop { from { transform: scale(0.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@media (max-width: 599px) { .hub { transform: scale(0.8); transform-origin: top center; height: 240px; } }
+@media (prefers-reduced-motion: reduce) { .hub .ln, .hub .ln.active, .hub-node .hb, .onb-steps i { animation: none; transition: none; } }
+
+/* ---------- Connection hub v3 (2026-11-15): app badges, dashed orbits, chips, travelling dots.
+   Motion trimmed to P16 on 2026-11-16: no orbit drift; every animation uses the motion tokens (max 300 ms, one ease-out). The dots loop only while checking, as the Working indicator. ---------- */
+.hub.v3 { width: 440px; height: 300px; overflow: hidden; }
+.hub.v3 .orbit { fill: none; stroke: var(--bb-color-border-default); stroke-width: 1; stroke-dasharray: 3 5; }
+.hub-chip { position: absolute; display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: var(--bb-radius-pill); font: var(--bb-text-caption); white-space: nowrap; background: var(--bb-color-surface-raised); border: 1px solid var(--bb-color-border-subtle); box-shadow: var(--bb-shadow-popover); color: var(--bb-color-text-primary); transition: background var(--bb-motion-base), box-shadow var(--bb-motion-base), color var(--bb-motion-base); }
+.hub-chip .ic { width: 14px; height: 14px; color: var(--bb-color-icon-primary); }
+.hub-chip.tl, .hub-chip.bl { left: 96px; transform: translateX(-50%); }
+.hub-chip.tr, .hub-chip.br { right: 12px; }
+.hub-chip.tl, .hub-chip.tr { top: 52px; }
+.hub-chip.bl, .hub-chip.br { top: 220px; }
+.hub-chip.pending, .hub-chip.later { background: var(--bb-color-surface-subtle); box-shadow: none; color: var(--bb-color-text-secondary); }
+.hub-chip.pending .ic, .hub-chip.later .ic { color: var(--bb-color-icon-secondary); }
+.hub-chip.active .spin { color: var(--bb-color-icon-brand); }
+.hub-chip.error { border-color: var(--bb-color-border-error); }
+.hub-chip .n { color: var(--bb-color-text-secondary); }
+.hub-chip .n.err { color: var(--bb-color-text-error); }
+.hub-chip .ok .ic { color: var(--bb-color-status-success); animation: hub-pop var(--bb-motion-base) var(--bb-motion-easing); }
+.hub-chip .bad .ic { color: var(--bb-color-icon-error); }
+.hub-chip.done { animation: chip-in var(--bb-motion-base) var(--bb-motion-easing); }
+@keyframes chip-in { from { transform: translateY(4px); opacity: .6; } }
+.hub-chip.tl.done, .hub-chip.bl.done { animation-name: chip-in-c; }
+@keyframes chip-in-c { from { transform: translate(-50%, 4px); opacity: .6; } }
+.hub-badge { position: absolute; top: 114px; width: 72px; height: 72px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-sizing: border-box; background: var(--bb-color-surface-raised); border: 1px solid var(--bb-color-border-subtle); box-shadow: var(--bb-shadow-popover); }
+.hub-badge.bee { left: 140px; z-index: 2; }
+.hub-badge.eng { left: 228px; z-index: 1; color: var(--bb-color-icon-primary); }
+.hub-badge.eng .ic { width: 28px; height: 28px; }
+.hub-badge.eng.err { border: 2px solid var(--bb-color-border-error); }
+.hub-badge .glyph svg { width: 44px; height: 44px; }
+.hub.v3.connected .hub-badge.bee { left: 158px; }
+.hub.v3.connected .hub-badge.eng { left: 210px; }
+.hub-dots { position: absolute; left: 212px; top: 148px; display: flex; gap: 4px; }
+.hub-dots i { width: 4px; height: 4px; border-radius: 50%; background: var(--bb-color-icon-brand); animation: hub-dot 1.1s var(--bb-motion-easing) infinite; }
+.hub-dots i:nth-child(2) { animation-delay: .18s; } .hub-dots i:nth-child(3) { animation-delay: .36s; }
+@keyframes hub-dot { 0%, 100% { opacity: .25; transform: translateX(-3px); } 50% { opacity: 1; transform: translateX(3px); } }
+.hub-dots.off i { background: var(--bb-color-icon-muted); animation: none; opacity: 1; }
+.hub-joined { position: absolute; left: 208px; top: 172px; z-index: 3; width: 24px; height: 24px; border-radius: 50%; display: flex; align-items: center; justify-content: center; background: var(--bb-color-status-success); color: var(--bb-color-icon-on-brand); box-shadow: 0 0 0 2px var(--bb-color-surface-raised); animation: hub-pop var(--bb-motion-base) var(--bb-motion-slow) var(--bb-motion-easing) both; }
+.hub-joined .ic { width: 16px; height: 16px; }
+.hub-joined::after { content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--bb-color-status-success); animation: hub-ring var(--bb-motion-slow) var(--bb-motion-slow) var(--bb-motion-easing) both; }
+@keyframes hub-ring { from { transform: scale(1); opacity: .6; } to { transform: scale(2.2); opacity: 0; } }
+@media (max-width: 599px) { .hub.v3 { transform: scale(0.76); transform-origin: top left; height: 228px; width: 440px; } }
+@media (prefers-reduced-motion: reduce) { .hub-dots i, .hub-joined, .hub-joined::after, .hub-chip, .hub-chip .ok .ic { animation: none; } .hub-badge { transition: none; } .hub-joined::after { display: none; } }
+/* the page re-renders on every step, so the join is a keyframe animation, not a transition */
+.hub.v3.connected .hub-badge.bee { animation: join-l var(--bb-motion-slow) var(--bb-motion-easing); }
+.hub.v3.connected .hub-badge.eng { animation: join-r var(--bb-motion-slow) var(--bb-motion-easing); }
+@keyframes join-l { from { left: 140px; } }
+@keyframes join-r { from { left: 228px; } }
+@media (prefers-reduced-motion: reduce) { .hub.v3.connected .hub-badge.bee, .hub.v3.connected .hub-badge.eng { animation: none; } }

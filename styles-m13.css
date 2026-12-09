@@ -1,0 +1,136 @@
+/* M13 Vault (F13.1): Settings section list, Vault page, login panel, delete dialog. Colours only from tokens.css. */
+
+/* Settings with a section list (Q46): 200 px list, 32 gap, 720 px column, centred (F13.1 1) */
+.set-wrap { display: flex; justify-content: center; gap: var(--bb-space-32); padding: var(--bb-space-24) var(--bb-space-24) var(--bb-space-32); }
+.set-nav { width: 200px; flex: none; display: flex; flex-direction: column; gap: 2px; }
+.set-nav button { display: flex; align-items: center; gap: var(--bb-space-8); height: 32px; padding: 0 var(--bb-space-8); border-radius: var(--bb-radius-s); font: var(--bb-text-body-s); color: var(--bb-color-text-primary); text-align: left; }
+.set-nav button .ic { color: var(--bb-color-icon-secondary); }
+.set-nav button:hover { background: var(--bb-color-surface-hover); }
+.set-nav button[aria-current="page"] { background: var(--bb-color-surface-muted); }
+.set-main { flex: 0 1 720px; min-width: 0; }
+.set-main.set-col { padding: 0; }
+.set-tabs { display: none; flex: none; padding: 0 var(--bb-space-24); }
+.set-tabs button[aria-current="page"] { color: var(--bb-color-text-primary); border-bottom-color: var(--bb-color-surface-brand); }
+
+/* Vault page (F13.1 3) */
+.v-page { display: flex; flex-direction: column; gap: var(--bb-space-24); }
+.v-head { display: flex; flex-direction: column; gap: var(--bb-space-8); padding-bottom: var(--bb-space-8); }
+.set-col .v-head h2, .set-col .v-head .sub { margin: 0; }
+.v-rule { display: flex; align-items: center; gap: var(--bb-space-8); margin: 0; font: var(--bb-text-body-s); color: var(--bb-color-text-secondary); }
+.v-rule .ic { color: var(--bb-color-icon-secondary); flex: none; }
+.v-rule .link { text-decoration: none; white-space: nowrap; }
+.v-rule .link:hover { text-decoration: underline; }
+.v-sec { display: flex; flex-direction: column; gap: var(--bb-space-8); }
+.v-sec h3 { font: var(--bb-text-title-s); margin: 0; }
+.v-sec h3:focus { outline: none; }
+.v-sec-head { display: flex; align-items: center; gap: var(--bb-space-8); min-height: 36px; }
+
+.v-search { position: relative; width: 240px; display: flex; align-items: center; }
+.v-search .ic { position: absolute; left: 12px; color: var(--bb-color-icon-secondary); pointer-events: none; }
+.v-search input { width: 100%; height: 36px; padding: 0 var(--bb-space-12) 0 36px; font: var(--bb-text-body-s); color: var(--bb-color-text-primary); background: var(--bb-color-surface-raised); border: 1px solid var(--bb-color-border-strong); border-radius: var(--bb-radius-s); }
+.v-search input::placeholder { color: var(--bb-color-text-placeholder); }
+.v-search input:focus { outline: 2px solid var(--bb-color-border-focus); outline-offset: 0; border-color: transparent; }
+.v-search input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; }
+
+/* Saved login rows: 56 px, site 268 · bots 160 · last used 180 · More (Vault item row) */
+.v-list { list-style: none; margin: 0; padding: 0; }
+.v-row { display: flex; align-items: center; gap: var(--bb-space-12); padding-right: var(--bb-space-12); border-bottom: 1px solid var(--bb-color-border-subtle); }
+.v-row:hover { background: var(--bb-color-surface-hover); }
+.v-row.sel { background: var(--bb-color-surface-hover); border-radius: var(--bb-radius-s); border-bottom-color: transparent; }
+.v-open { flex: 1; min-width: 0; min-height: 55px; display: grid; grid-template-columns: 16px minmax(0, 1fr) 160px 180px; align-items: center; column-gap: var(--bb-space-12); padding: var(--bb-space-8) 0 var(--bb-space-8) var(--bb-space-12); text-align: left; border-radius: var(--bb-radius-s); }
+.v-open > .ic { color: var(--bb-color-icon-secondary); }
+.v-site { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.v-site b { font: var(--bb-text-body-s-strong); color: var(--bb-color-text-primary); }
+.v-site b, .v-site .caption, .v-open > .caption { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.v-skel { min-height: 56px; padding-left: var(--bb-space-12); }
+.v-skel:hover { background: none; }
+.v-skel > .sk:nth-child(3) { margin-left: auto; }
+.v-row.new { animation: v-saved 2400ms var(--bb-motion-easing) forwards; }
+@keyframes v-saved { 0%, 85% { background: var(--bb-color-surface-success-subtle); } 100% { background: transparent; } }
+@media (prefers-reduced-motion: reduce) { .v-row.new { animation: none; background: var(--bb-color-surface-success-subtle); } }
+
+/* Empty, no match (F13.1 4, 10) and can't open (F13.1 11) */
+.v-empty { flex: none; padding: var(--bb-space-24) 0 var(--bb-space-32); }
+.v-empty .ring { width: 40px; height: 40px; margin-bottom: var(--bb-space-4); }
+.v-empty h4 { font: var(--bb-text-title-s); margin: 0; }
+.v-empty p { font: var(--bb-text-body-s); margin: 0 0 var(--bb-space-8); }
+.v-acts, .ie-acts { display: flex; gap: var(--bb-space-8); }
+.v-sec .inline-error { font: var(--bb-text-body-s); padding-bottom: var(--bb-space-8); }
+
+/* Password manager rows and Bee Bot's own keys */
+.v-line { display: flex; align-items: center; gap: var(--bb-space-12); padding: var(--bb-space-12) 0; border-bottom: 1px solid var(--bb-color-border-subtle); }
+.v-line > .ic { color: var(--bb-color-icon-secondary); flex: none; }
+.v-line .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; font: var(--bb-text-body-s); }
+.v-line .tx b { font: var(--bb-text-body-s-strong); }
+
+/* Menus: Card and Contact info are disabled with "Coming soon" (Q47) */
+.v-menu { min-width: 240px; }
+.v-menu .menu-item:disabled, .v-menu .menu-item:disabled .ic, .v-menu .menu-item:disabled .d { color: var(--bb-color-text-disabled); }
+.v-menu .menu-item:disabled:hover { background: none; }
+
+/* New / edit login panel (F13.1 6 to 8): over the page, as in Figma */
+.side-panel.v-float { position: fixed; top: 0; right: 0; bottom: 0; z-index: 30; }
+.side-panel.v-float .sp-body { padding: var(--bb-space-24); gap: var(--bb-space-16); }
+.side-panel.v-float .sp-foot { padding: var(--bb-space-16); }
+.secret { position: relative; display: block; }
+.secret input { padding-right: 40px; }
+.secret .icon-btn { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); }
+.flabel.dis { color: var(--bb-color-text-disabled); }
+.field input:disabled { background: var(--bb-color-surface-disabled); color: var(--bb-color-text-disabled); border-color: var(--bb-color-border-subtle); }
+.v-replace { align-self: flex-start; margin-top: var(--bb-space-4); }
+.v-bots { border: 0; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--bb-space-8); min-width: 0; }
+.v-bots legend { padding: 0; margin-bottom: 2px; }
+.v-bots > .caption { margin: -6px 0 2px; }
+.v-bot { min-height: 24px; align-items: flex-start; }
+.v-bot b { font: var(--bb-text-body-s); }
+.v-bot .caption { display: block; }
+.v-bot.dis b, .v-bot.dis .caption { color: var(--bb-color-text-disabled); }
+
+/* Delete dialog (F13.1 9): no close button, Cancel takes focus */
+.v-dialog h2 { font: var(--bb-text-title-s); margin: 0 0 var(--bb-space-16); }
+.v-dialog p { font: var(--bb-text-body-s); margin: 0; }
+
+/* Narrow window (F13.1 12): the section list becomes tabs, the panel goes full width */
+@media (max-width: 900px) {
+  .set-nav { display: none; }
+  .set-tabs { display: flex; }
+  .set-main { flex: 1; }
+  .side-panel.v-float { inset: 0; width: 100%; z-index: 46; }
+}
+
+/* F13.2 Import logins panel (frames F13.2 1 to 7) */
+.vi-p { font: var(--bb-text-body-s); margin: 0; }
+.vi-p.sec { color: var(--bb-color-text-secondary); }
+.vi-pick { align-self: flex-start; }
+.vi-file { display: flex; align-items: center; gap: var(--bb-space-8); padding: var(--bb-space-8) var(--bb-space-12); min-height: 36px; background: var(--bb-color-surface-subtle); border-radius: var(--bb-radius-s); font: var(--bb-text-body-s); }
+.vi-file .ic { color: var(--bb-color-icon-secondary); }
+.vi-stack { display: flex; flex-direction: column; gap: var(--bb-space-8); }
+.vi-prog { height: 4px; border-radius: 2px; background: var(--bb-color-surface-muted); overflow: hidden; }
+.vi-prog i { display: block; height: 100%; background: var(--bb-color-surface-brand); transition: width var(--bb-motion-base) linear; }
+.vi-h { font: var(--bb-text-title-s); margin: var(--bb-space-4) 0 0; display: flex; align-items: center; gap: var(--bb-space-8); }
+.vi-ok .ic { color: var(--bb-color-status-success); }
+.vi-banner { align-items: flex-start; padding: var(--bb-space-12); font: var(--bb-text-body-s); }
+.vi-banner > .ic { margin-top: 2px; }
+.vi-banner b { margin: 0; }
+.vi-empty { flex: none; padding: var(--bb-space-16) 0; }
+.vi-empty .ring { width: 40px; height: 40px; margin-bottom: var(--bb-space-4); }
+.vi-empty h4 { font: var(--bb-text-title-s); margin: 0; }
+.vi-empty p { font: var(--bb-text-body-s); margin: 0 0 var(--bb-space-8); }
+.side-panel.v-float .inline-error { font: var(--bb-text-body-s); }
+@media (prefers-reduced-motion: reduce) { .vi-prog i { transition: none; } }
+
+/* F13.3 Connect a password manager (frames F13.3 1 to 7) */
+.v-pm-st { display: flex; align-items: center; gap: var(--bb-space-4); font: var(--bb-text-caption); }
+.v-pm-st.ok { color: var(--bb-color-text-secondary); }
+.v-pm-st.ok .ic { color: var(--bb-color-status-success); }
+.v-pm-st.err, .v-pm-st.err .ic { color: var(--bb-color-text-error); }
+.vp-ok { font: var(--bb-text-body-s); color: var(--bb-color-text-primary); gap: var(--bb-space-8); }
+.vp-wait { display: flex; align-items: center; gap: var(--bb-space-8); font: var(--bb-text-body-s); color: var(--bb-color-text-secondary); }
+.vp-wait .ic { color: var(--bb-color-icon-secondary); }
+
+/* F13.4 A bot uses a saved login (frames F13.4 1 to 9) */
+.login-row { display: flex; align-items: center; gap: var(--bb-space-8); min-height: 44px; padding: var(--bb-space-8) var(--bb-space-12); background: var(--bb-color-surface-subtle); border-radius: var(--bb-radius-s); font: var(--bb-text-body-s); color: var(--bb-color-text-primary); }
+.login-row .ic { color: var(--bb-color-icon-secondary); flex: none; }
+.al-group { font: var(--bb-text-body-s); color: var(--bb-color-text-secondary); margin: var(--bb-space-4) 0 0; }
+.vb-row { display: flex; flex-direction: column; align-items: flex-start; gap: var(--bb-space-12); }
+.vb-tx { margin: 0; font: var(--bb-text-body-s); color: var(--bb-color-text-secondary); }

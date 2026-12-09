@@ -1,0 +1,304 @@
+/* Bee Bot tokens. Generated from token-map.json and size-map.json by build-css.js; do not edit by hand.
+   Colour: light mode mirrors Blinto DS v2.1; dark mode is selected by data-theme="dark", or by the system
+   setting when the owner picks "System" (no data-theme attribute). All text pairs pass WCAG AA in both modes.
+   Sizes, type, motion and elevation are the same in both modes. */
+
+:root {
+  /* Type */
+  --bb-font-ui: "Inter Tight", system-ui, sans-serif;
+  --bb-font-code: "JetBrains Mono", ui-monospace, monospace;
+  --bb-text-caption: 400 12px/16px var(--bb-font-ui);
+  --bb-text-label: 500 13px/18px var(--bb-font-ui);
+  --bb-text-body-s: 400 14px/20px var(--bb-font-ui);
+  --bb-text-body-s-strong: 500 14px/20px var(--bb-font-ui);
+  --bb-text-body: 400 15px/24px var(--bb-font-ui);
+  --bb-text-body-l: 400 17px/26px var(--bb-font-ui);
+  --bb-text-title-s: 600 16px/24px var(--bb-font-ui);
+  --bb-text-title: 600 20px/28px var(--bb-font-ui);
+  --bb-text-heading: 600 24px/32px var(--bb-font-ui);
+  --bb-text-display: 600 32px/40px var(--bb-font-ui);
+  --bb-text-code: 400 13px/20px var(--bb-font-code);
+
+  /* Space */
+  --bb-space-2: 2px;
+  --bb-space-4: 4px;
+  --bb-space-8: 8px;
+  --bb-space-12: 12px;
+  --bb-space-16: 16px;
+  --bb-space-20: 20px;
+  --bb-space-24: 24px;
+  --bb-space-32: 32px;
+  --bb-space-40: 40px;
+  --bb-space-48: 48px;
+  --bb-space-64: 64px;
+
+  /* Radius */
+  --bb-radius-xs: 4px;
+  --bb-radius-s: 8px;
+  --bb-radius-m: 12px;
+  --bb-radius-l: 16px;
+  --bb-radius-pill: 999px;
+
+  /* Layout */
+  --bb-layout-sidebar: 264px;
+  --bb-layout-panel: 440px;
+  --bb-layout-panel-wide: 640px;
+  --bb-layout-transcript-narrow: 640px;
+  --bb-layout-transcript: 720px;
+  --bb-layout-transcript-wide: 960px;
+  --bb-layout-page-padding: 24px;
+  --bb-layout-row-compact: 32px;
+  --bb-layout-row-comfortable: 40px;
+  --bb-layout-breakpoint-narrow: 900px;
+  --bb-layout-target-min: 24px;
+  --bb-layout-icon-button: 32px;
+
+  /* Motion */
+  --bb-motion-fast: 120ms;
+  --bb-motion-base: 200ms;
+  --bb-motion-slow: 300ms;
+  --bb-motion-easing: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* Elevation */
+  --bb-shadow-popover: 0px 4px 16px 0px var(--bb-color-shadow-popover);
+  --bb-shadow-panel: -8px 0px 24px 0px var(--bb-color-shadow-panel);
+}
+
+:root,
+[data-theme="light"] {
+  /* Text */
+  --bb-color-text-primary: #1A1A1A;
+  --bb-color-text-secondary: #686868;
+  --bb-color-text-placeholder: #6E6E6E;
+  --bb-color-text-disabled: #B4B4B4;
+  --bb-color-text-inverse: #FFFFFF;
+  --bb-color-text-brand: #0062C4;
+  --bb-color-text-error: #B42318;
+  --bb-color-text-waiting: #8A6400;
+  --bb-color-text-success: #0F6B3F;
+  --bb-color-text-on-brand: #FFFFFF;
+
+  /* Surface */
+  --bb-color-surface-page: #FFFFFF;
+  --bb-color-surface-subtle: #F5F5F7;
+  --bb-color-surface-raised: #FFFFFF;
+  --bb-color-surface-muted: #E8E8ED;
+  --bb-color-surface-hover: #1A1A1A1A;
+  --bb-color-surface-disabled: #E8E8ED;
+  --bb-color-surface-inverse: #1A1A1A;
+  --bb-color-surface-overlay: #1A1A1A66;
+  --bb-color-surface-brand: #0071E3;
+  --bb-color-surface-brand-hover: #0062C4;
+  --bb-color-surface-brand-subtle: #0071E314;
+  --bb-color-surface-waiting-subtle: #FDF6DA;
+  --bb-color-surface-success-subtle: #E7F5EE;
+  --bb-color-surface-error-subtle: #FDECEA;
+
+  /* Border */
+  --bb-color-border-default: #D8D8D8;
+  --bb-color-border-subtle: #1A1A1A1A;
+  --bb-color-border-strong: #1A1A1A99;
+  --bb-color-border-focus: #298DFF;
+  --bb-color-border-error: #D92D20;
+  --bb-color-border-waiting: #EAB800;
+
+  /* Icon */
+  --bb-color-icon-primary: #1A1A1A;
+  --bb-color-icon-secondary: #686868;
+  --bb-color-icon-muted: #D8D8D8;
+  --bb-color-icon-inverse: #FFFFFF;
+  --bb-color-icon-brand: #0071E3;
+  --bb-color-icon-on-brand: #FFFFFF;
+  --bb-color-icon-error: #D92D20;
+
+  /* Status */
+  --bb-color-status-waiting: #9C7300;
+  --bb-color-status-success: #1F9D5F;
+  --bb-color-status-error: #D92D20;
+  --bb-color-status-neutral: #8E8E8E;
+
+  /* Logo */
+  --bb-color-logo-head: #EAB800;
+  --bb-color-logo-visor: #1A1A1A;
+  --bb-color-logo-eyes: #FFFFFF;
+
+  /* Avatar */
+  --bb-color-avatar-blue: #2F6FDE;
+  --bb-color-avatar-coral: #D2553A;
+  --bb-color-avatar-purple: #8A4FD8;
+  --bb-color-avatar-teal: #1F9AA0;
+  --bb-color-avatar-pink: #D6478F;
+  --bb-color-avatar-olive: #7A8C2E;
+  --bb-color-avatar-orange: #CC5A1E;
+  --bb-color-avatar-indigo: #5B5BD6;
+  --bb-color-avatar-sky: #2A85C4;
+  --bb-color-avatar-brown: #9A6A45;
+  --bb-color-avatar-slate: #5E6E82;
+  --bb-color-avatar-plum: #A0457A;
+
+  /* Shadow */
+  --bb-color-shadow-popover: #1A1A1A1F;
+  --bb-color-shadow-panel: #1A1A1A14;
+}
+
+[data-theme="dark"] {
+  /* Text */
+  --bb-color-text-primary: #F5F5F7;
+  --bb-color-text-secondary: #B4B4B4;
+  --bb-color-text-placeholder: #8E8E8E;
+  --bb-color-text-disabled: #686868;
+  --bb-color-text-inverse: #1A1A1A;
+  --bb-color-text-brand: #298DFF;
+  --bb-color-text-error: #FF6B5E;
+  --bb-color-text-waiting: #EAB800;
+  --bb-color-text-success: #4CC38A;
+  --bb-color-text-on-brand: #FFFFFF;
+
+  /* Surface */
+  --bb-color-surface-page: #1A1A1A;
+  --bb-color-surface-subtle: #212121;
+  --bb-color-surface-raised: #262626;
+  --bb-color-surface-muted: #363636;
+  --bb-color-surface-hover: #FFFFFF14;
+  --bb-color-surface-disabled: #363636;
+  --bb-color-surface-inverse: #F5F5F7;
+  --bb-color-surface-overlay: #0A0A0AA3;
+  --bb-color-surface-brand: #0071E3;
+  --bb-color-surface-brand-hover: #0062C4;
+  --bb-color-surface-brand-subtle: #0071E329;
+  --bb-color-surface-waiting-subtle: #3A3112;
+  --bb-color-surface-success-subtle: #12301F;
+  --bb-color-surface-error-subtle: #3A1A17;
+
+  /* Border */
+  --bb-color-border-default: #FFFFFF1F;
+  --bb-color-border-subtle: #FFFFFF14;
+  --bb-color-border-strong: #8E8E8E;
+  --bb-color-border-focus: #298DFF;
+  --bb-color-border-error: #FF6B5E;
+  --bb-color-border-waiting: #EAB800;
+
+  /* Icon */
+  --bb-color-icon-primary: #F5F5F7;
+  --bb-color-icon-secondary: #B4B4B4;
+  --bb-color-icon-muted: #686868;
+  --bb-color-icon-inverse: #1A1A1A;
+  --bb-color-icon-brand: #298DFF;
+  --bb-color-icon-on-brand: #FFFFFF;
+  --bb-color-icon-error: #FF6B5E;
+
+  /* Status */
+  --bb-color-status-waiting: #EAB800;
+  --bb-color-status-success: #4CC38A;
+  --bb-color-status-error: #FF6B5E;
+  --bb-color-status-neutral: #8E8E8E;
+
+  /* Logo */
+  --bb-color-logo-head: #EAB800;
+  --bb-color-logo-visor: #1A1A1A;
+  --bb-color-logo-eyes: #FFFFFF;
+
+  /* Avatar */
+  --bb-color-avatar-blue: #2F6FDE;
+  --bb-color-avatar-coral: #E8684A;
+  --bb-color-avatar-purple: #8A4FD8;
+  --bb-color-avatar-teal: #1F9AA0;
+  --bb-color-avatar-pink: #D6478F;
+  --bb-color-avatar-olive: #7A8C2E;
+  --bb-color-avatar-orange: #E66A2C;
+  --bb-color-avatar-indigo: #7272E8;
+  --bb-color-avatar-sky: #3A9BDC;
+  --bb-color-avatar-brown: #9A6A45;
+  --bb-color-avatar-slate: #7A8BA0;
+  --bb-color-avatar-plum: #BC5B92;
+
+  /* Shadow */
+  --bb-color-shadow-popover: #0A0A0A99;
+  --bb-color-shadow-panel: #0A0A0A80;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) {
+    /* Text */
+    --bb-color-text-primary: #F5F5F7;
+    --bb-color-text-secondary: #B4B4B4;
+    --bb-color-text-placeholder: #8E8E8E;
+    --bb-color-text-disabled: #686868;
+    --bb-color-text-inverse: #1A1A1A;
+    --bb-color-text-brand: #298DFF;
+    --bb-color-text-error: #FF6B5E;
+    --bb-color-text-waiting: #EAB800;
+    --bb-color-text-success: #4CC38A;
+    --bb-color-text-on-brand: #FFFFFF;
+  
+    /* Surface */
+    --bb-color-surface-page: #1A1A1A;
+    --bb-color-surface-subtle: #212121;
+    --bb-color-surface-raised: #262626;
+    --bb-color-surface-muted: #363636;
+    --bb-color-surface-hover: #FFFFFF14;
+    --bb-color-surface-disabled: #363636;
+    --bb-color-surface-inverse: #F5F5F7;
+    --bb-color-surface-overlay: #0A0A0AA3;
+    --bb-color-surface-brand: #0071E3;
+    --bb-color-surface-brand-hover: #0062C4;
+    --bb-color-surface-brand-subtle: #0071E329;
+    --bb-color-surface-waiting-subtle: #3A3112;
+    --bb-color-surface-success-subtle: #12301F;
+    --bb-color-surface-error-subtle: #3A1A17;
+  
+    /* Border */
+    --bb-color-border-default: #FFFFFF1F;
+    --bb-color-border-subtle: #FFFFFF14;
+    --bb-color-border-strong: #8E8E8E;
+    --bb-color-border-focus: #298DFF;
+    --bb-color-border-error: #FF6B5E;
+    --bb-color-border-waiting: #EAB800;
+  
+    /* Icon */
+    --bb-color-icon-primary: #F5F5F7;
+    --bb-color-icon-secondary: #B4B4B4;
+    --bb-color-icon-muted: #686868;
+    --bb-color-icon-inverse: #1A1A1A;
+    --bb-color-icon-brand: #298DFF;
+    --bb-color-icon-on-brand: #FFFFFF;
+    --bb-color-icon-error: #FF6B5E;
+  
+    /* Status */
+    --bb-color-status-waiting: #EAB800;
+    --bb-color-status-success: #4CC38A;
+    --bb-color-status-error: #FF6B5E;
+    --bb-color-status-neutral: #8E8E8E;
+  
+    /* Logo */
+    --bb-color-logo-head: #EAB800;
+    --bb-color-logo-visor: #1A1A1A;
+    --bb-color-logo-eyes: #FFFFFF;
+  
+    /* Avatar */
+    --bb-color-avatar-blue: #2F6FDE;
+    --bb-color-avatar-coral: #E8684A;
+    --bb-color-avatar-purple: #8A4FD8;
+    --bb-color-avatar-teal: #1F9AA0;
+    --bb-color-avatar-pink: #D6478F;
+    --bb-color-avatar-olive: #7A8C2E;
+    --bb-color-avatar-orange: #E66A2C;
+    --bb-color-avatar-indigo: #7272E8;
+    --bb-color-avatar-sky: #3A9BDC;
+    --bb-color-avatar-brown: #9A6A45;
+    --bb-color-avatar-slate: #7A8BA0;
+    --bb-color-avatar-plum: #BC5B92;
+  
+    /* Shadow */
+    --bb-color-shadow-popover: #0A0A0A99;
+    --bb-color-shadow-panel: #0A0A0A80;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --bb-motion-fast: 0ms;
+    --bb-motion-base: 0ms;
+    --bb-motion-slow: 0ms;
+  }
+}

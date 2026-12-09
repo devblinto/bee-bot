@@ -1,0 +1,28 @@
+/* M14 Import & export (F14.1): page rows, engine banner, Move panel. Colours only from tokens.css. */
+
+/* Page rows reuse the Vault rows (.v-line); the button sits on the right */
+.ie-page .v-line .tx .caption { color: var(--bb-color-text-secondary); }
+.ie-look { color: var(--bb-color-text-secondary); }
+.ie-sk { display: block; width: 240px; height: 12px; margin-top: 4px; }
+
+/* Engine offline (F14.1 4): one line inside the page, error tone */
+.ie-err { display: flex; align-items: center; gap: var(--bb-space-8); padding: var(--bb-space-12) var(--bb-space-16); border-radius: var(--bb-radius-m);
+  background: var(--bb-color-surface-error-subtle); font: var(--bb-text-body-s); color: var(--bb-color-text-primary); }
+.ie-err .ic { color: var(--bb-color-icon-error); flex: none; }
+.ie-err b { font: var(--bb-text-body-s-strong); color: var(--bb-color-text-error); white-space: nowrap; }
+
+/* Move panel (F14.1 5 to 10, 12) */
+.im-group { display: flex; flex-direction: column; gap: var(--bb-space-12); }
+.im-group .rcard { width: 100%; }
+.im-group .rcard > .ic { color: var(--bb-color-icon-secondary); margin-top: 1px; }
+.im-group .rcard:disabled > .ic { color: var(--bb-color-text-disabled); }
+.im-parts { gap: var(--bb-space-12); }
+.im-prog-l { display: flex; align-items: center; justify-content: space-between; }
+
+/* F14.3 Import a backup: Keep both / Replace per bot, side by side (frame F14.3 5) */
+.ib-conf { display: flex; flex-direction: column; gap: var(--bb-space-8); }
+.radios.ib-radios { flex-direction: row; gap: var(--bb-space-24); }
+
+/* F14.4 Export a full backup: In it / Left out lists (frame F14.4 1) */
+.ex-list { list-style: none; margin: 0; padding: 0; font: var(--bb-text-body-s); }
+.ex-list.sec { color: var(--bb-color-text-secondary); }
