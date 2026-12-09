@@ -135,6 +135,10 @@ button:disabled { cursor: not-allowed; }
 .btn.secondary:hover { background: var(--bb-color-surface-hover); }
 .btn.ghost:hover { background: var(--bb-color-surface-hover); }
 .btn:disabled { background: var(--bb-color-surface-disabled); color: var(--bb-color-text-disabled); border-color: transparent; }
+/* Rule: everything on a blue (primary) button is white, text, icons and spinners, whatever container it sits in.
+   !important so a parent's icon colour (a banner, a status bar) can't leak in. */
+.btn.primary:not(:disabled), .btn.primary:not(:disabled) * { color: var(--bb-color-text-on-brand) !important; }
+.btn.primary:not(:disabled) .ic, .btn.primary:not(:disabled) .ic * { color: var(--bb-color-icon-on-brand) !important; }
 
 /* Badge */
 .badge { height: 22px; padding: 0 var(--bb-space-8); border-radius: var(--bb-radius-xs); display: inline-flex; align-items: center; gap: var(--bb-space-4); font: var(--bb-text-label); background: var(--bb-color-surface-muted); color: var(--bb-color-text-primary); }
