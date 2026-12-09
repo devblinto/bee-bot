@@ -72,9 +72,9 @@
 .side-panel.v-float { position: fixed; top: 0; right: 0; bottom: 0; z-index: 30; }
 .side-panel.v-float .sp-body { padding: var(--bb-space-24); gap: var(--bb-space-16); }
 .side-panel.v-float .sp-foot { padding: var(--bb-space-16); }
-.secret { position: relative; display: block; }
-.secret input { padding-right: 40px; }
-.secret .icon-btn { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); }
+.vsecret { position: relative; display: block; }
+.vsecret input { padding-right: 40px; }
+.vsecret .icon-btn { position: absolute; right: 6px; top: 50%; transform: translateY(-50%); }
 .flabel.dis { color: var(--bb-color-text-disabled); }
 .field input:disabled { background: var(--bb-color-surface-disabled); color: var(--bb-color-text-disabled); border-color: var(--bb-color-border-subtle); }
 .v-replace { align-self: flex-start; margin-top: var(--bb-space-4); }

@@ -109,7 +109,7 @@
     const site = `<div class="field"><label class="flabel" for="vl-site">Website</label><input id="vl-site" data-key="vl-site" class="${e.site ? "err" : ""}" value="${esc(f.site)}" placeholder="github.com" autocomplete="off" spellcheck="false" ${described("vl-site", e.site)}>${note("vl-site", e.site, "Bots use this login only on this site.")}</div>`;
     const user = `<div class="field"><label class="flabel" for="vl-user">Username or email</label><input id="vl-user" data-key="vl-user" value="${esc(f.user)}" placeholder="alex@acme.dev" autocomplete="off" spellcheck="false"></div>`;
     const pass = isNew || p.replace
-      ? `<div class="field"><label class="flabel" for="vl-pass">Password</label><span class="secret"><input id="vl-pass" data-key="vl-pass" type="${p.show ? "text" : "password"}" class="${e.pass ? "err" : ""}" value="${esc(f.pass)}" autocomplete="new-password" ${described("vl-pass", e.pass)}>
+      ? `<div class="field"><label class="flabel" for="vl-pass">Password</label><span class="vsecret"><input id="vl-pass" data-key="vl-pass" type="${p.show ? "text" : "password"}" class="${e.pass ? "err" : ""}" value="${esc(f.pass)}" autocomplete="new-password" ${described("vl-pass", e.pass)}>
           <button class="icon-btn s" data-act="vlshow" data-key="vl-show" aria-label="${p.show ? "Hide password" : "Show password"}" aria-pressed="${p.show}">${icon(p.show ? "Hide" : "Show")}</button></span>
           ${note("vl-pass", e.pass, "Once you save, the password is never shown again, to you or to your bots.")}</div>`
       : `<div class="field"><span class="flabel dis" id="vl-pass-l">Password</span><input type="password" value="saved-password" disabled aria-labelledby="vl-pass-l" aria-describedby="vl-pass-d">
@@ -436,7 +436,7 @@
     } else if (p.step === "token" || p.step === "checking") {
       const busy = p.step === "checking";
       body = `<p class="vi-p sec">Create a machine account in Bitwarden Secrets Manager, then paste its access token here.</p>
-        <div class="field"><label class="flabel" for="vp-tok">Access token</label><span class="secret"><input id="vp-tok" data-key="vp-tok" type="${p.show ? "text" : "password"}" class="${p.err ? "err" : ""}" value="${esc(p.f.token)}" autocomplete="off" spellcheck="false" ${p.err ? 'aria-invalid="true" aria-describedby="vp-tok-d"' : ""} ${busy ? "readonly" : ""}>
+        <div class="field"><label class="flabel" for="vp-tok">Access token</label><span class="vsecret"><input id="vp-tok" data-key="vp-tok" type="${p.show ? "text" : "password"}" class="${p.err ? "err" : ""}" value="${esc(p.f.token)}" autocomplete="off" spellcheck="false" ${p.err ? 'aria-invalid="true" aria-describedby="vp-tok-d"' : ""} ${busy ? "readonly" : ""}>
           <button class="icon-btn s" data-act="vpshow" data-key="vp-show" aria-label="${p.show ? "Hide token" : "Show token"}" aria-pressed="${p.show}">${icon(p.show ? "Hide" : "Show")}</button></span>
           ${p.err ? `<span class="ferr" id="vp-tok-d">${icon("Failed", "ic-12")}Bitwarden didn’t accept this token. Check you copied all of it.</span>` : ""}</div>`;
       foot = `${busy ? '<span class="caption" role="status">Checking the token…</span>' : ""}<span class="spacer"></span>${cancel}
